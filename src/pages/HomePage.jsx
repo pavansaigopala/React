@@ -2,7 +2,17 @@ import './Homepage.css'
 import { Header } from '../components/header'
 import { products } from '../../starting code/data/products.js'
 import axios from 'axios';
+import { useEffect, useState } from 'react';
 export function HomePage() {
+
+    const [products, setProducts]  = useState([]);
+
+    useEffect(() => {
+        axios.get('http://localhost:3000/api/products')
+            .then((response) => {
+                setProducts(response.data);
+            })
+    }, [])
 
     /*fetch('http://localhost:3000/api/products')
         .then((response) => {
@@ -12,10 +22,7 @@ export function HomePage() {
             console.log(data);
         })*/
 
-    axios.get('http://localhost:3000/api/products')
-        .then((response) => {
-            return response.data;
-        })
+
 
     return (
         <>
